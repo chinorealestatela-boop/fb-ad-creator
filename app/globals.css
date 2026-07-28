@@ -79,3 +79,122 @@ body {
   background: var(--border);
   border-radius: 3px;
 }
+
+/* ---------- Marketplace module theme ---------- */
+.mp-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--foreground);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.mp-shell[data-theme="dark"] {
+  --bg: #08080d;
+  --bg-accent: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.12), transparent 40%);
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --surface-solid: #131319;
+  --border: rgba(255, 255, 255, 0.09);
+  --accent: #3b82f6;
+  --accent-2: #a855f7;
+  --accent-hover: #60a5fa;
+  --muted: #8b93a7;
+  --foreground: #f2f4f8;
+  --danger: #f87171;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --glass-bg: rgba(19, 19, 25, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.mp-shell[data-theme="light"] {
+  --bg: #f5f6fb;
+  --bg-accent: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.1), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.08), transparent 40%);
+  --surface: rgba(255, 255, 255, 0.65);
+  --surface-2: rgba(255, 255, 255, 0.92);
+  --surface-solid: #ffffff;
+  --border: rgba(15, 23, 42, 0.09);
+  --accent: #3b82f6;
+  --accent-2: #a855f7;
+  --accent-hover: #2563eb;
+  --muted: #64748b;
+  --foreground: #0f172a;
+  --danger: #dc2626;
+  --success: #059669;
+  --warning: #d97706;
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(15, 23, 42, 0.07);
+  --shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+.mp-bg-accent {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-accent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mp-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+}
+
+.mp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.mp-card:hover {
+  border-color: var(--accent);
+}
+
+.mp-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mp-nav-link:hover {
+  background: var(--surface-2);
+  color: var(--foreground);
+}
+
+.mp-nav-link.active {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(168, 85, 247, 0.12));
+  color: var(--foreground);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.mp-fade-up {
+  animation: mpFadeUp 0.35s ease forwards;
+}
+
+@keyframes mpFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mp-shell ::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -1,5 +1,6 @@
 .next/
 node_modules/
+.env
 .env.local
 .env*.local
 npm-debug.log*
@@ -9,3 +10,6 @@ pnpm-debug.log*
 dist/
 coverage/
 *.tsbuildinfo
+prisma/dev.db
+prisma/dev.db-journal
+public/uploads/

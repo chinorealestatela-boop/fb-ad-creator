@@ -5,15 +5,20 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "postinstall": "prisma generate",
+    "db:push": "prisma db push"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "latest",
+    "@prisma/client": "^5.22.0",
     "@tailwindcss/postcss": "^4.2.2",
     "facebook-nodejs-business-sdk": "latest",
     "next": "latest",
+    "prisma": "^5.22.0",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "sharp": "^0.35.3"
   },
   "devDependencies": {
     "@types/node": "latest",

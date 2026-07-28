@@ -247,6 +247,13 @@ export default function Home() {
           >
             {facebookStatus?.connected ? "Reconnect Facebook" : "Connect Facebook"}
           </a>
+          <a
+            href="/marketplace"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium"
+            style={{ background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--foreground)" }}
+          >
+            Marketplace Listing Studio →
+          </a>
           {/* Step indicator */}
           <div className="ml-auto flex items-center gap-2">
             {(["form", "preview", "confirmation"] as Screen[]).map((s, i) => (
